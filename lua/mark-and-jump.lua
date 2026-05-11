@@ -132,4 +132,15 @@ function M.delMark(bufferIndex)
 	M.marks[bufferIndex] = -1
 end
 
+---Gets mark information for the spicified buffer id (tells if it's marked and which index/key used)
+---@param bufferId number | nil
+function M.info(bufferId)
+	local bufferIndex = findMarkedBufferIndex(bufferId or vim.api.nvim_get_current_buf())
+	if bufferIndex == nil then
+		return nil, nil
+	else
+		return bufferIndex, M.config.keymapConfig.jumpKeys:sub(bufferIndex, bufferIndex)
+	end
+end
+
 return M
